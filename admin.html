@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza Time! — Manager</title><link rel="stylesheet" href="styles.css"></head>
+<body><header>
+  <nav>
+    <a class="brand" href="index.html">🍕 Pizza Time!</a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html">Cart/Checkout <span id="cartCount" class="badge">0</span></a>
+      <a href="admin.html">Manager</a>
+    </div>
+  </nav>
+</header>
+<section class="container">
+  <div class="card">
+    <h2>Manager Login (Demo)</h2>
+    <div class="row">
+      <div style="flex:1;"><label>Password</label><input id="adminPass" type="password" placeholder="Enter 'admin'"></div>
+      <button class="btn" onclick="auth()">Login</button>
+    </div>
+    <p class="small">Demo only. Do not use for real deployments.</p>
+  </div>
+  <div id="adminPanel" style="display:none;">
+    <div class="card">
+      <h2>Menu Items</h2><div id="adminMenuList" class="grid"></div>
+    </div>
+    <div class="card">
+      <h3>Add New Item</h3>
+      <div class="row">
+        <div style="flex:2;"><label>Name</label><input id="newName"></div>
+        <div style="flex:1;"><label>Base Price (Small)</label><input id="newPriceS" type="number" step="0.01"></div>
+        <div style="flex:1;"><label>Base Price (Med)</label><input id="newPriceM" type="number" step="0.01"></div>
+        <div style="flex:1;"><label>Base Price (Large)</label><input id="newPriceL" type="number" step="0.01"></div>
+      </div>
+      <label style="margin-top:8px;">Default Toppings (comma-separated)</label>
+      <input id="newToppings" placeholder="pepperoni, cheese">
+      <button class="btn" style="margin-top:10px;" onclick="addItem()">Add Item</button>
+    </div>
+  </div>
+</section><footer>
+  <div>Pizza Time! — Demo site for coursework. Payments simulated; do not enter real card data.</div>
+</footer>
+<script src="app.js"></script>
+<script>document.addEventListener('DOMContentLoaded', renderAdminList);</script>
+</body></html>

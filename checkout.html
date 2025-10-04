@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza Time! — Checkout</title><link rel="stylesheet" href="styles.css"></head>
+<body><header>
+  <nav>
+    <a class="brand" href="index.html">🍕 Pizza Time!</a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html">Cart/Checkout <span id="cartCount" class="badge">0</span></a>
+      <a href="admin.html">Manager</a>
+    </div>
+  </nav>
+</header>
+<section class="container grid">
+  <div class="card" style="grid-column: span 7;">
+    <h2>Your Cart</h2><div id="cartItems"></div>
+  </div>
+  <div class="card" style="grid-column: span 5;">
+    <h2>Order Summary</h2>
+    <div class="kv"><span>Subtotal</span><span id="subtotal" class="price">$0.00</span></div>
+    <div class="kv"><span>Discount</span><span id="discount" class="price">-$0.00</span></div>
+    <div class="kv"><span>Tax (8%)</span><span id="tax" class="price">$0.00</span></div>
+    <hr><div class="kv"><span>Total</span><span id="total" class="price">$0.00</span></div>
+    <label style="margin-top:10px;">Promo Code</label>
+    <input id="promo" placeholder="Enter promo (e.g., PIZZA10)" oninput="recalc()">
+  </div>
+  <div class="card" style="grid-column: span 7;">
+    <h2>Payment</h2>
+    <div class="row">
+      <div style="flex:1;"><label>Name on Card</label><input id="name" placeholder="Alex Customer"></div>
+      <div style="flex:1;"><label>Email</label><input id="email" placeholder="alex@example.com"></div>
+    </div>
+    <div class="row">
+      <div style="flex:2;"><label>Card Number (demo)</label><input id="card" maxlength="19" placeholder="4111 1111 1111 1111"></div>
+      <div style="flex:1;"><label>Expiry (MM/YY)</label><input id="exp" placeholder="12/27"></div>
+      <div style="flex:1;"><label>CVC</label><input id="cvc" maxlength="4" placeholder="123"></div>
+    </div>
+    <button class="btn" style="margin-top:12px;" onclick="placeOrder()">Pay and Place Order</button>
+    <p class="small">This is a demo. Do not enter real payment data.</p>
+  </div>
+</section><footer>
+  <div>Pizza Time! — Demo site for coursework. Payments simulated; do not enter real card data.</div>
+</footer>
+<script src="app.js"></script>
+<script>document.addEventListener('DOMContentLoaded', ()=>{ renderCart(); recalc(); });</script>
+</body></html>

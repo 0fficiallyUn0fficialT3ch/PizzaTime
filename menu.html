@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza Time! — Menu</title><link rel="stylesheet" href="styles.css"></head>
+<body><header>
+  <nav>
+    <a class="brand" href="index.html">🍕 Pizza Time!</a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html">Cart/Checkout <span id="cartCount" class="badge">0</span></a>
+      <a href="admin.html">Manager</a>
+    </div>
+  </nav>
+</header>
+<section class="container">
+  <h1>Menu</h1>
+  <p class="small">Choose a pizza, pick a size, and customize toppings.</p>
+  <div id="menuList" class="grid"></div>
+</section><footer>
+  <div>Pizza Time! — Demo site for coursework. Payments simulated; do not enter real card data.</div>
+</footer>
+<script src="app.js"></script>
+<script>document.addEventListener('DOMContentLoaded', renderMenu);</script>
+</body></html>
